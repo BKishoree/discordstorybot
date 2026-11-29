@@ -1,3 +1,13 @@
+---
+title: Discord StoryBot & AI Companion
+emoji: 🤖
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Discord StoryBot & AI Companion
 
 A modular, multi-purpose Discord bot featuring interactive choose-your-own-adventure storytelling, conversational AI powered by Hugging Face (Llama 3.2 3B), and mental wellness support, backed by persistent SQLite storage and a clean Facade Pattern architecture.
