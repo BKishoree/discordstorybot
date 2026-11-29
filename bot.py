@@ -29,7 +29,11 @@ async def on_message(message):
     if message.author.bot:
         return
 
-    facade.seed_user(message.author.id)
+    try:
+        facade.seed_user(message.author.id)
+    except Exception as e:
+        print(f"Error seeding user: {e}")
+
     await bot.process_commands(message)
 
 

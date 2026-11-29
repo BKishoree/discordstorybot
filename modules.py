@@ -72,8 +72,8 @@ SUPPORT_RESPONSES = {
 # ------------------------------------------------------------------------------
 class StoryBotFacade:
     def __init__(self):
-        # Database initialization
-        self.db = sqlite3.connect(str(DB_PATH))
+        # Database initialization (check_same_thread=False allows background thread access)
+        self.db = sqlite3.connect(str(DB_PATH), check_same_thread=False)
         self.cursor = self.db.cursor()
         self.cursor.execute("""
             CREATE TABLE IF NOT EXISTS user_stories (
