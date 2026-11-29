@@ -1,12 +1,19 @@
+try:
+    import spaces
+    gpu_decorator = spaces.GPU
+except ImportError:
+    def gpu_decorator(fn):
+        return fn
+
 import threading
 import gradio as gr
-from bot import run as run_bot
+from bot import run as run_discord_bot
 
 
 def start_bot():
     """Runs the Discord bot in the background."""
     try:
-        run_bot()
+        run_discord_bot()
     except Exception as e:
         print(f"Bot error: {e}")
 
@@ -14,10 +21,16 @@ def start_bot():
 # Run the bot in a background thread immediately
 threading.Thread(target=start_bot, daemon=True).start()
 
-# Minimal Gradio interface to keep hosting alive
+
+@gpu_decorator
+def bot_status(message: str = ""):
+    return "StoryBot is running online on Discord!"
+
+
+# Gradio interface to satisfy ZeroGPU and keep hosting alive
 demo = gr.Interface(
-    fn=lambda: "StoryBot is running online on Discord!",
-    inputs=None,
+    fn=bot_status,
+    inputs=gr.Textbox(label="Status Check", value="Status check", interactive=True),
     outputs="text",
     title="Discord StoryBot",
     description="Discord StoryBot is online and running in the background."
