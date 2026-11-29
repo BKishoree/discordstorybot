@@ -109,13 +109,6 @@ async def commands_help(ctx):
     )
 
 
-# ------------------------------------------------------------------------------
-# Main Entry Point
-# ------------------------------------------------------------------------------
-def main():
-    """Initializes and runs the bot through the facade."""
+def run():
+    """Runs the bot through the facade."""
     facade.run(bot)
-
-
-if __name__ == "__main__":
-    main()
